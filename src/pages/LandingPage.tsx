@@ -125,16 +125,24 @@ export default function LandingPage() {
             <>
               <h2 style={styles.cardTitle}>Welcome back</h2>
               <p style={styles.cardSub}>Sign in to your security dashboard</p>
-              <form style={styles.form} onSubmit={(e) => {
-                  e.preventDefault();
+              <form
+                  style={styles.form}
+                  onSubmit={(e) => {
+                    e.preventDefault();
 
-                  if (!loginData.email || !loginData.password) {
-                    alert("Please enter email and password");
-                    return;
-                  }
+                    if (!loginData.email || !loginData.password) {
+                      alert("Enter email & password");
+                      return;
+                    }
 
-                  navigate('/dashboard');
-                }}>
+                    // 🔥 ROLE LOGIC YAHAN
+                    if (loginData.email === "admin@gmail.com") {
+                      navigate("/admin");
+                    } else {
+                      navigate("/dashboard");
+                    }
+                  }}
+                >
                 <label style={styles.label}>Email</label>
                 <input
                   type="email" required placeholder="you@example.com"
