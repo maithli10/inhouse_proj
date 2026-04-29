@@ -6,6 +6,7 @@ import { DeviceMonitor } from './pages/DeviceMonitor';
 import { AlertsPage } from './pages/Alerts';
 import { TrafficAnalytics } from './pages/TrafficAnalytics';
 import  LandingPage from './pages/LandingPage';
+import { AdminDashboard } from "./pages/AdminDashboard";
 
 function App() {
   return (
@@ -40,6 +41,8 @@ function App() {
               <TrafficAnalytics />
             </Layout>
           } />
+
+          <Route path="/admin" element={<AdminDashboard />} />
 
         </Routes>
       </BrowserRouter>
